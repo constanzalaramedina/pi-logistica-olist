@@ -29,7 +29,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: ruff check .
       - run: pytest
-      - run: python src/pipeline.py --salida site
+      - run: PYTHONPATH=. python src/pipeline.py --salida site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
