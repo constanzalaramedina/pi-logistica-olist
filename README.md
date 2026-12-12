@@ -52,7 +52,7 @@ El proyecto está configurado para ejecutarse tanto en **GitHub Codespaces** com
     Frecuencia de actualización: Conjunto histórico cerrado; el pipeline verifica y regenera el reporte semanalmente mediante GitHub Actions.
 
     Limitaciones conocidas: Los datos están anonimizados y carecen de costos operativos internos del transportista; el análisis se circunscribe a órdenes con estado delivered y fechas válidas dentro de un rango de 120 días.
-## 7. Equipo, Contribuciones y Uso de IA
+## 7. Equipo, Contribuciones
 
 | Integrante | Rol | Pull Requests Principales |
 | :--- | :--- | :--- |
