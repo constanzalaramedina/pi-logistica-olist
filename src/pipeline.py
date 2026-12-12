@@ -1,0 +1,92 @@
+import argparse
+import logging
+from pathlib import Path
+
+from src.datos import (
+    DEFAULT_URL,
+    cargar_tablas,
+    descargar_datos,
+    limpiar_y_transformar,
+    obtener_perfil_calidad,
+)
+from src.figuras import generar_figuras
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logger = logging.getLogger(__name__)
+
+
+def construir_html(df, perfil: dict, salida_dir: Path) -> None:
+    """Genera el archivo index.html final del reporte estático."""
+    total_final = len(df)
+    pct_atraso = round((df["estado_entrega"] == "Atrasado").mean() * 100, 1)
+    nota_tiempo = round(df[df["estado_entrega"] == "A tiempo"]["review_score"].mean(), 2)
+    nota_atraso = round(df[df["estado_entrega"] == "Atrasado"]["review_score"].mean(), 2)
+
+    html = f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impacto de los Atrasos Logísticos en la Satisfacción del Cliente (Olist)</title>
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1.2rem; color: #1f2937; line-height: 1.6; }}
+    h1 {{ color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }}
+    h2 {{ color: #1e293b; margin-top: 2rem; }}
+    .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }}
+    .kpi {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; text-align: center; }}
+    .kpi strong {{ display: block; font-size: 1.6rem; color: #0284c7; }}
+    img {{ max-width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 6px; margin: 1rem 0; }}
+    iframe {{ width: 100%; height: 520px; border: 1px solid #e2e8f0; border-radius: 6px; margin: 1rem 0; }}
+    footer {{ margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; font-size: 0.9rem; color: #64748b; }}
+  </style>
+</head>
+<body>
+  <h1>Impacto de los Atrasos Logísticos en la Satisfacción del Cliente (Olist)</h1>
+  <p>Análisis automatizado sobre <strong>{total_final:,}</strong> órdenes entregadas válidas (cobertura inicial de órdenes entregadas: {perfil['pct_cobertura_entregadas']}%).</p>
+
+  <div class="kpis">
+    <div class="kpi"><strong>{pct_atraso}%</strong>Tasa global de atraso</div>
+    <div class="kpi"><strong>{nota_tiempo} / 5</strong>Nota promedio a tiempo</div>
+    <div class="kpi"><strong>{nota_atraso} / 5</strong>Nota promedio con atraso</div>
+  </div>
+
+  <h2>1. Satisfacción según Cumplimiento de Entrega</h2>
+  <img src="figuras/fig1_satisfaccion_atraso.png" alt="Satisfacción según cumplimiento de entrega">
+
+  <h2>2. Severidad del Atraso vs. Evaluación del Cliente</h2>
+  <img src="figuras/fig2_severidad_atraso.png" alt="Severidad del atraso vs evaluación">
+
+  <h2>3. Desempeño Logístico por Estado (Top 10)</h2>
+  <img src="figuras/fig3_top_estados.png" alt="Desempeño logístico por estado">
+
+  <h2>4. Exploración Interactiva por Categoría</h2>
+  <iframe src="figuras/fig4_interactiva_categorias.html" title="Exploración interactiva"></iframe>
+
+  <footer>
+    <p>Pipeline reproducible generado con Python, Pandas, Matplotlib y Plotly.</p>
+  </footer>
+</body>
+</html>
+"""
+    (salida_dir / "index.html").write_text(html, encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Pipeline de análisis logístico Olist")
+    parser.add_argument("--url", default=DEFAULT_URL, help="URL del archivo ZIP de datos")
+    parser.add_argument("--salida", type=Path, default=Path("site"), help="Directorio de salida HTML")
+    args = parser.parse_args()
+
+    raw_dir = descargar_datos(url=args.url)
+    tablas = cargar_tablas(raw_dir)
+    perfil = obtener_perfil_calidad(tablas)
+    df_limpio = limpiar_y_transformar(tablas)
+
+    args.salida.mkdir(parents=True, exist_ok=True)
+    generar_figuras(df_limpio, args.salida / "figuras")
+    construir_html(df_limpio, perfil, args.salida)
+    logger.info("Sitio generado exitosamente en %s", args.salida)
+
+
+if __name__ == "__main__":
+    main()

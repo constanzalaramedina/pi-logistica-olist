@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Archivos del Proyecto Integrador
+data/
+site/
+*.csv
+*.zip
+.ruff_cache/
+.pytest_cache/
