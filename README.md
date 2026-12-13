@@ -1,8 +1,8 @@
 # Impacto de los Atrasos Logísticos en la Satisfacción del Cliente (Olist)
 
-**Big Idea:** Los atrasos en la entrega respecto a la fecha prometida desploman la calificación del cliente en más de 2,2 estrellas, concentrándose el mayor cuello de botella logístico en los despachos interestatales hacia el Noreste y Norte de Brasil.
+**Big Idea:** Cumplir con la fecha prometida de entrega es el factor operativo más determinante de la reputación en el marketplace: un atraso reduce en promedio **1,73 estrellas** la calificación del cliente (de 4,29 a 2,56) y concentra su mayor riesgo en despachos interestatales hacia el Noreste de Brasil, liderados por Alagoas (23,9 % de atraso).
 
-🔗 **Página publicada:** https://constanzalaramedina.github.io/pi-logistica-olist/
+🔗 **Página publicada (actualizada automáticamente):** https://constanzalaramedina.github.io/pi-logistica-olist/
 
 ---
 
@@ -14,8 +14,8 @@
 
 ## 3. Audiencia y Decisión
 
-* **Audiencia:** Gerencia de Operaciones, Transporte y Servicio al Cliente de un marketplace de comercio electrónico.
-* **Decisión que apoya:** Identificar las rutas interestatales y categorías de productos críticas donde renegociar contratos con operadores logísticos (3PL), ajustar promesas de entrega o implementar centros de consolidación regional (*cross-docking*) para reducir la tasa de atrasos.
+- **Audiencia:** Gerencia de Operaciones Logísticas, Líderes de Transporte y Servicio al Cliente (CX) de un marketplace de comercio electrónico.
+- **Decisión que apoya:** Identificar las rutas interestatales y categorías de productos críticas donde renegociar contratos y tiempos de tránsito (SLA) con operadores logísticos (3PL), ajustar promesas de entrega o implementar centros de consolidación regional (*cross-docking*) para reducir la tasa de atrasos.
 
 ---
 
@@ -23,40 +23,10 @@
 
 El proyecto está configurado para ejecutarse tanto en **GitHub Codespaces** como en entorno local con **Python 3.12**:
 
-1. Clonar el repositorio e instalar dependencias:
+1. **Clonar el repositorio e instalar dependencias:**
    ```bash
+   git clone [https://github.com/constanzalaramedina/pi-logistica-olist.git](https://github.com/constanzalaramedina/pi-logistica-olist.git)
+   cd pi-logistica-olist
    python3 -m venv .venv
    source .venv/bin/activate  # En Windows: .venv\Scripts\activate
    pip install -r requirements.txt
-.
-├── .github/workflows/pipeline.yml  # Automatización CI/CD y despliegue a GitHub Pages
-├── data/                           # Caché local de descarga (ignorada por Git)
-├── notebooks/exploracion.ipynb     # Análisis exploratorio inicial (sin salidas)
-├── src/
-│   ├── datos.py                    # Descarga con caché, perfil de calidad y limpieza
-│   ├── figuras.py                  # Generación de gráficos estáticos (PNG) e interactivo (HTML)
-│   └── pipeline.py                 # Punto de entrada CLI y construcción de site/index.html
-├── tests/
-│   └── test_datos.py               # Pruebas unitarias con pytest
-├── .gitignore
-├── LICENSE
-├── README.md
-└── requirements.txt
-
-6. Datos y Limitaciones
-
-    Fuente: Brazilian E-Commerce Public Dataset by Olist (órdenes históricas 2016–2018).
-
-    Licencia: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
-
-    Frecuencia de actualización: Conjunto histórico cerrado; el pipeline verifica y regenera el reporte semanalmente mediante GitHub Actions.
-
-    Limitaciones conocidas: Los datos están anonimizados y carecen de costos operativos internos del transportista; el análisis se circunscribe a órdenes con estado delivered y fechas válidas dentro de un rango de 120 días.
-## 7. Equipo, Contribuciones
-
-| Integrante | Rol | Pull Requests Principales |
-| :--- | :--- | :--- |
-| Constanza Lara | Arquitectura de datos, limpieza y tests | PR #1 (datos.py), PR #5 (test_datos.py) |
-| Maira Carvacho | Análisis exploratorio y perfil de calidad | PR #2 (exploracion.ipynb) |
-| Fernanda Nahuelpan | Visualización y diseño narrativo | PR #3 (figuras.py) |
-| Carla Sanhueza | Automatización CI/CD, Pages y documentación | PR #4 (pipeline.py y workflow), PR #6 (README.md) |
