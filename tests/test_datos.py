@@ -92,3 +92,12 @@ def test_perfil_calidad_calcula_cobertura():
     assert perfil["total_ordenes"] == 4
     assert perfil["ordenes_entregadas"] == 3
     assert perfil["pct_cobertura_entregadas"] == 75.0
+
+
+def test_agregacion_items_y_categorias():
+    tablas = _crear_tablas_dummy()
+    df = limpiar_y_transformar(tablas).set_index("order_id")
+    assert df.loc["o1", "total_precio"] == 100.0
+    assert df.loc["o1", "total_flete"] == 15.0
+    assert df.loc["o1", "categoria"] == "bed_bath_table"
+    assert df.loc["o2", "categoria"] == "health_beauty"
