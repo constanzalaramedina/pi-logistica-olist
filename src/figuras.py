@@ -180,6 +180,11 @@ def generar_figuras(df: pd.DataFrame, salida_dir: Path) -> dict[str, str]:
         },
         title="Relación entre flete, tasa de atraso y satisfacción por categoría de producto",
     )
+    fig4.add_annotation(
+        text="Fuente: Dataset abierto Olist (CC BY-NC-SA 4.0) · Categorías con >= 500 órdenes.",
+        xref="paper", yref="paper", x=0, y=-0.16, showarrow=False,
+        font=dict(size=11, color="#555555")
+    )
     fig4.write_html(salida_dir / "fig4_interactiva.html", include_plotlyjs="cdn")
 
     logger.info("Figuras generadas exitosamente en %s", salida_dir)
