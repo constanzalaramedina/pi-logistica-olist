@@ -60,3 +60,5 @@ El proyecto está configurado para ejecutarse tanto en **GitHub Codespaces** com
 | Maira Carvacho | Análisis exploratorio y perfil de calidad | PR #2 (exploracion.ipynb) |
 | Fernanda Nahuelpan | Visualización y diseño narrativo | PR #3 (figuras.py) |
 | Carla Sanhueza | Automatización CI/CD, Pages y documentación | PR #4 (pipeline.py y workflow), PR #6 (README.md) |
+
+| Pendiente | docs/tabla-prs-maira | Actualización de tabla de PRs (Issue #7) | Maira |
