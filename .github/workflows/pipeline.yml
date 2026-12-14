@@ -28,7 +28,8 @@ jobs:
       - run: ruff check .
       - run: pytest
       - run: PYTHONPATH=. python src/pipeline.py --salida site
-      - uses: actions/upload-pages-artifact@v4
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
 
