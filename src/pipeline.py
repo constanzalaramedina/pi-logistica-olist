@@ -103,8 +103,6 @@ def construir_html(df, perfil: dict, metadatos_figuras: dict, salida_dir: Path) 
     los operadores de transporte.</li>
   </ul>
 
-  {resumen_figuras}
-
 <footer>
     <p>Última actualización del reporte: {fecha_actualizacion}</p>
     <p>Pipeline reproducible generado con Python, Pandas, Matplotlib y Plotly.</p>
