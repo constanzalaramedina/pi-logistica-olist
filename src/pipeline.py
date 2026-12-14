@@ -43,8 +43,7 @@ def construir_html(df, perfil: dict, metadatos_figuras: dict, salida_dir: Path) 
         )
         if items:
             resumen_figuras = f"<ul>{items}</ul>"
-
-     fecha_actualizacion = datetime.now(timezone.utc).strftime("%d-%m-%Y %H:%M UTC")
+    fecha_actualizacion = datetime.now(timezone.utc).strftime("%d-%m-%Y %H:%M UTC")
 
     html = f"""<!DOCTYPE html>
 <html lang="es">
