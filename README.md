@@ -50,22 +50,30 @@ La siguiente estructura muestra la organización de los archivos y cartas utiliz
 └── requirements.txt
 ```
 
-6. Datos y Limitaciones
+## 6. Datos y Limitaciones
 
-    Fuente: Brazilian E-Commerce Public Dataset by Olist (órdenes históricas 2016–2018).
+**Fuente:** Brazilian E-Commerce Public Dataset by Olist (órdenes históricas 2016–2018).
 
-    Licencia: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+**Licencia:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
 
-    Frecuencia de actualización: Conjunto histórico cerrado; el pipeline verifica y regenera el reporte semanalmente mediante GitHub Actions.
+**Frecuencia de actualización:** Conjunto histórico cerrado; el pipeline verifica y regenera el reporte semanalmente mediante GitHub Actions.
 
-    Limitaciones conocidas: Los datos están anonimizados y carecen de costos operativos internos del transportista; el análisis se circunscribe a órdenes con estado delivered y fechas válidas dentro de un rango de 120 días.
-## 7. Equipo, Contribuciones
+**Limitaciones conocidas:** Los datos están anonimizados y carecen de costos operativos internos del transportista; el análisis se circunscribe a órdenes con estado delivered y fechas válidas dentro de un rango de 120 días.
+
+## 7. Equipo, Contribuciones y Uso de IA
 
 | Integrante | Rol | Pull Requests Principales |
 | :--- | :--- | :--- |
 | Constanza Lara | Arquitectura de datos, limpieza y tests | PR #1 (datos.py), PR #5 (test_datos.py) |
 | Maira Carvacho | Análisis exploratorio y perfil de calidad | PR #2 (exploracion.ipynb) |
 | Fernanda Nahuelpan | Visualización y diseño narrativo | PR #3 (figuras.py) |
-| Carla Sanhueza | Automatización CI/CD, Pages y documentación | PR #4 (pipeline.py y workflow), PR #6 (README.md) |
+| Carla Sanhueza | Automatización CI/CD, GitHub Pages y documentación | PR #10 (mejoras del README.md), PR #12 (optimización de GitHub Actions y actualización de pipeline.py) |
 
 | Pendiente | docs/tabla-prs-maira | Actualización de tabla de PRs (Issue #7) | Maira |
+
+### Uso de Inteligencia Artificial
+
+Durante el desarrollo del proyecto se utilizó Microsoft Copilot como herramienta de apoyo para la documentación técnica, revisión de código Python y configuración del pipeline de GitHub Actions.
+
+Las modificaciones realizadas fueron revisadas y validadas mediante las comprobaciones automáticas del repositorio.
+
