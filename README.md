@@ -1,6 +1,6 @@
 # Impacto de los Atrasos Logísticos en la Satisfacción del Cliente (Olist)
 
-**Big Idea:** Los atrasos en la entrega respecto a la fecha prometida desploman la calificación del cliente en más de 2,2 estrellas, concentrándose el mayor cuello de botella logístico en los despachos interestatales hacia el Noreste y Norte de Brasil.
+**Big Idea:** Los pedidos entregados fuera de plazo reciben, en promedio, una calificación 1,73 estrellas menor que aquellos entregados a tiempo, lo que refleja la importancia de cumplir con las fechas de entrega para la satisfacción del cliente.
 
 🔗 **Página publicada:** https://constanzalaramedina.github.io/pi-logistica-olist/
 
@@ -28,7 +28,13 @@ El proyecto está configurado para ejecutarse tanto en **GitHub Codespaces** com
    python3 -m venv .venv
    source .venv/bin/activate  # En Windows: .venv\Scripts\activate
    pip install -r requirements.txt
-.
+   
+## 5. Estructura del Proyecto
+
+La siguiente estructura muestra la organización de los archivos y cartas utilizados para el análisis, las pruebas, la automatización y la publicación de resultados.
+
+```text
+
 ├── .github/workflows/pipeline.yml  # Automatización CI/CD y despliegue a GitHub Pages
 ├── data/                           # Caché local de descarga (ignorada por Git)
 ├── notebooks/exploracion.ipynb     # Análisis exploratorio inicial (sin salidas)
@@ -42,23 +48,32 @@ El proyecto está configurado para ejecutarse tanto en **GitHub Codespaces** com
 ├── LICENSE
 ├── README.md
 └── requirements.txt
+```
 
-6. Datos y Limitaciones
+## 6. Datos y Limitaciones
 
-    Fuente: Brazilian E-Commerce Public Dataset by Olist (órdenes históricas 2016–2018).
+**Fuente:** Brazilian E-Commerce Public Dataset by Olist (órdenes históricas 2016–2018).
 
-    Licencia: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+**Licencia:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
 
-    Frecuencia de actualización: Conjunto histórico cerrado; el pipeline verifica y regenera el reporte semanalmente mediante GitHub Actions.
+**Frecuencia de actualización:** Conjunto histórico cerrado; el pipeline verifica y regenera el reporte semanalmente mediante GitHub Actions.
 
-    Limitaciones conocidas: Los datos están anonimizados y carecen de costos operativos internos del transportista; el análisis se circunscribe a órdenes con estado delivered y fechas válidas dentro de un rango de 120 días.
-## 7. Equipo, Contribuciones
+**Limitaciones conocidas:** Los datos están anonimizados y carecen de costos operativos internos del transportista; el análisis se circunscribe a órdenes con estado delivered y fechas válidas dentro de un rango de 120 días.
+
+## 7. Equipo, Contribuciones y Uso de IA
 
 | Integrante | Rol | Pull Requests Principales |
 | :--- | :--- | :--- |
 | Constanza Lara | Arquitectura de datos, limpieza y tests | PR #1 (datos.py), PR #5 (test_datos.py) |
 | Maira Carvacho | Análisis exploratorio y perfil de calidad | PR #2 (exploracion.ipynb) |
 | Fernanda Nahuelpan | Visualización y diseño narrativo | PR #3 (figuras.py) |
-| Carla Sanhueza | Automatización CI/CD, Pages y documentación | PR #4 (pipeline.py y workflow), PR #6 (README.md) |
+| Carla Sanhueza | Automatización CI/CD, GitHub Pages y documentación | PR #10 (mejoras del README.md), PR #12 (optimización de GitHub Actions y actualización de pipeline.py) |
 
 | Pendiente | docs/tabla-prs-maira | Actualización de tabla de PRs (Issue #7) | Maira |
+
+### Uso de Inteligencia Artificial
+
+Durante el desarrollo del proyecto se utilizó Microsoft Copilot como herramienta de apoyo para la documentación técnica, revisión de código Python y configuración del pipeline de GitHub Actions.
+
+Las modificaciones realizadas fueron revisadas y validadas mediante las comprobaciones automáticas del repositorio.
+
