@@ -28,7 +28,7 @@ El proyecto está configurado para ejecutarse tanto en **GitHub Codespaces** com
    python3 -m venv .venv
    source .venv/bin/activate  # En Windows: .venv\Scripts\activate
    pip install -r requirements.txt
-.
+```text
 ├── .github/workflows/pipeline.yml  # Automatización CI/CD y despliegue a GitHub Pages
 ├── data/                           # Caché local de descarga (ignorada por Git)
 ├── notebooks/exploracion.ipynb     # Análisis exploratorio inicial (sin salidas)
@@ -42,6 +42,7 @@ El proyecto está configurado para ejecutarse tanto en **GitHub Codespaces** com
 ├── LICENSE
 ├── README.md
 └── requirements.txt
+```
 
 6. Datos y Limitaciones
 
