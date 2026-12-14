@@ -79,6 +79,30 @@ def construir_html(df, perfil: dict, metadatos_figuras: dict, salida_dir: Path) 
   <h2>Exploración Interactiva por Categoría</h2>
 {bloques_html}
 
+  <h2>Hallazgos y Recomendaciones</h2>
+
+  <h3>Principales hallazgos</h3>
+  <ul>
+    <li>Los pedidos entregados a tiempo reciben una
+    calificación promedio de {nota_tiempo} estrellas,
+    mientras que los atrasados reciben {nota_atraso}.</li>
+
+    <li>La tasa global de entregas atrasadas es de
+    {pct_atraso}%.</li>
+  </ul>
+
+  <h3>Recomendaciones</h3>
+  <ul>
+    <li>Identificar las rutas con mayores tasas de atraso
+    para priorizar mejoras logísticas.</li>
+
+    <li>Revisar los plazos de entrega prometidos en
+    las zonas con mayores incumplimientos.</li>
+
+    <li>Evaluar mejoras en la coordinación con
+    los operadores de transporte.</li>
+  </ul>
+
   {resumen_figuras}
 
 <footer>
