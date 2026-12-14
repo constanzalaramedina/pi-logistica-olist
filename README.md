@@ -28,6 +28,13 @@ El proyecto está configurado para ejecutarse tanto en **GitHub Codespaces** com
    python3 -m venv .venv
    source .venv/bin/activate  # En Windows: .venv\Scripts\activate
    pip install -r requirements.txt
+   ```
+2. Ejecutar pipeline, linter y pruebas:
+   ```bash
+   PYTHONPATH=. python src/pipeline.py --salida site
+   ruff check .
+   pytest
+   ```
    
 ## 5. Estructura del Proyecto
 
@@ -69,7 +76,6 @@ La siguiente estructura muestra la organización de los archivos y cartas utiliz
 | Fernanda Nahuelpan | Visualización y diseño narrativo | PR #3 (figuras.py) |
 | Carla Sanhueza | Automatización CI/CD, GitHub Pages y documentación | PR #10 (mejoras del README.md), PR #12 (optimización de GitHub Actions y actualización de pipeline.py) |
 
-| Pendiente | docs/tabla-prs-maira | Actualización de tabla de PRs (Issue #7) | Maira |
 
 ### Uso de Inteligencia Artificial
 
