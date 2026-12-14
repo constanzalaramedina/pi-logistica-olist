@@ -34,15 +34,6 @@ def construir_html(df, perfil: dict, metadatos_figuras: dict, salida_dir: Path) 
         f'  <iframe src="figuras/{nombre}" title="{nombre}"></iframe>' for nombre in archivos_html
     )
 
-    resumen_figuras = ""
-    if isinstance(metadatos_figuras, dict) and metadatos_figuras:
-        items = "".join(
-            f"<li><strong>{clave}:</strong> {valor}</li>"
-            for clave, valor in metadatos_figuras.items()
-            if not str(valor).endswith((".png", ".html"))
-        )
-        if items:
-            resumen_figuras = f"<ul>{items}</ul>"
     fecha_actualizacion = datetime.now(timezone.utc).strftime("%d-%m-%Y %H:%M UTC")
 
     html = f"""<!DOCTYPE html>
@@ -104,8 +95,6 @@ def construir_html(df, perfil: dict, metadatos_figuras: dict, salida_dir: Path) 
     <li>Evaluar mejoras en la coordinación con
     los operadores de transporte.</li>
   </ul>
-
-  {resumen_figuras}
 
 <footer>
     <p>Última actualización del reporte: {fecha_actualizacion}</p>
