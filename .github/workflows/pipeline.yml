@@ -10,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -19,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    name: Validar codigo y generar reporte
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,18 +28,26 @@ jobs:
       - run: pip install -r requirements.txt
       - run: ruff check .
       - run: pytest
-      - run: PYTHONPATH=. python src/pipeline.py --salida site
-      - uses: actions/upload-pages-artifact@v4
+      - if: github.event_name != 'pull_request'
+        run: PYTHONPATH=. python src/pipeline.py --salida site
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
 
   deploy:
+    name: Publicar reporte en GitHub Pages
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
