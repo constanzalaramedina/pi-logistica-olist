@@ -1,5 +1,6 @@
 import argparse
 import logging
+from datetime import datetime, timezone
 from pathlib import Path
 
 from src.datos import (
@@ -43,6 +44,8 @@ def construir_html(df, perfil: dict, metadatos_figuras: dict, salida_dir: Path) 
         if items:
             resumen_figuras = f"<ul>{items}</ul>"
 
+     fecha_actualizacion = datetime.now(timezone.utc).strftime("%d-%m-%Y %H:%M UTC")
+
     html = f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -79,9 +82,11 @@ def construir_html(df, perfil: dict, metadatos_figuras: dict, salida_dir: Path) 
 
   {resumen_figuras}
 
-  <footer>
+<footer>
+    <p>Última actualización del reporte: {fecha_actualizacion}</p>
     <p>Pipeline reproducible generado con Python, Pandas, Matplotlib y Plotly.</p>
   </footer>
+  
 </body>
 </html>
 """
