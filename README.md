@@ -83,3 +83,19 @@ Durante el desarrollo del proyecto se utilizó Microsoft Copilot como herramient
 
 Las modificaciones realizadas fueron revisadas y validadas mediante las comprobaciones automáticas del repositorio.
 
+
+## Verificación Rápida del Entorno
+
+Para validar calidad de código, ejecutar pruebas unitarias y regenerar el sitio HTML localmente:
+
+```bash
+ruff check .
+pytest
+python -m src.pipeline --salida site
+```
+
+## Checklist de Entrega y Reproducibilidad
+
+- **Código y estilo:** `ruff check .`
+- **Pruebas unitarias:** `pytest`
+- **Generación de sitio HTML:** `python -m src.pipeline --salida site`
