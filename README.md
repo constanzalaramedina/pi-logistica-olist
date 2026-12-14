@@ -1,6 +1,6 @@
 # Impacto de los Atrasos Logísticos en la Satisfacción del Cliente (Olist)
 
-**Big Idea:** Los atrasos en la entrega respecto a la fecha prometida desploman la calificación del cliente en más de 2,2 estrellas, concentrándose el mayor cuello de botella logístico en los despachos interestatales hacia el Noreste y Norte de Brasil.
+**Big Idea:** Los pedidos entregados fuera de plazo reciben, en promedio, una calificación 1,73 estrellas menor que aquellos entregados a tiempo, lo que refleja la importancia de cumplir con las fechas de entrega para la satisfacción del cliente.
 
 🔗 **Página publicada:** https://constanzalaramedina.github.io/pi-logistica-olist/
 
