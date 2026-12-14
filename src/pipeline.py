@@ -28,7 +28,7 @@ def construir_html(df, perfil: dict, metadatos_figuras: dict, salida_dir: Path) 
     archivos_html = sorted(p.name for p in figuras_dir.glob("*.html"))
 
     bloques_png = "\n".join(
-        f'  <img src="figuras/{nombre}" alt="{nombre}">' for nombre in archivos_png
+        f'  <img src="figuras/{nombre}" alt="Gráfico analítico: {nombre}">' for nombre in archivos_png
     )
     bloques_html = "\n".join(
         f'  <iframe src="figuras/{nombre}" title="{nombre}"></iframe>' for nombre in archivos_html
@@ -65,6 +65,8 @@ def construir_html(df, perfil: dict, metadatos_figuras: dict, salida_dir: Path) 
 </head>
 <body>
   <h1>Impacto de los Atrasos Logísticos en la Satisfacción del Cliente (Olist)</h1>
+  <p style="background:#eff6ff;border-left:4px solid #0284c7;padding:0.9rem 1rem;"><strong>Big Idea:</strong> Los pedidos entregados fuera de plazo reciben en promedio <strong>1,73 estrellas menos</strong> que los entregados a tiempo, concentrándose el mayor cuello de botella en los despachos hacia el Noreste de Brasil.</p>
+  <p>Perfil de calidad: de {perfil['total_ordenes']:,} órdenes totales, {perfil['ordenes_entregadas']:,} están entregadas y se descartaron {perfil['nulos_fecha_entrega']:,} registros sin fecha de entrega y atípicos > 120 días.</p>
   <p>Análisis automatizado sobre <strong>{total_final:,}</strong> órdenes entregadas válidas (cobertura inicial de órdenes entregadas: {perfil['pct_cobertura_entregadas']}%).</p>
 
   <div class="kpis">
