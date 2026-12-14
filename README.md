@@ -93,3 +93,9 @@ ruff check .
 pytest
 python -m src.pipeline --salida site
 ```
+
+## Checklist de Entrega y Reproducibilidad
+
+- **Código y estilo:** `ruff check .`
+- **Pruebas unitarias:** `pytest`
+- **Generación de sitio HTML:** `python -m src.pipeline --salida site`
