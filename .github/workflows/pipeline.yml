@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    name: Validar codigo y generar reporte
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +36,7 @@ jobs:
           path: site
 
   deploy:
+    name: Publicar reporte en GitHub Pages
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
